@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Hourly at minute 15 with overlap protection + logging
+15 * * * * /usr/bin/flock -n /var/lock/warehouse_clone.lock /opt/mysql-warehouse-sync/scripts/clone_mysql_to_warehouse.sh >> /var/log/warehouse_clone.log 2>&1
